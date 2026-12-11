@@ -3,56 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خطة دراسة الآيلتس — الجدول الأسبوعي وأقسام الدورة</title>
+<meta name="theme-color" content="#0f2c52">
+<title>خطة الآيلتس الكاملة — 8 أسابيع</title>
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 0; background: #eef2f7; color: #222; }
-  header { background: #1a3e6e; color: #fff; padding: 18px 16px; text-align: center; }
-  header h1 { margin: 0 0 6px; font-size: 22px; }
-  header p { margin: 0; color: #cdd9ea; font-size: 14px; }
-  .wrap { max-width: 980px; margin: 16px auto; padding: 0 12px; }
-  .btns { text-align: center; margin: 14px 0; }
-  .btn { display: inline-block; background: #1a3e6e; color: #fff; text-decoration: none;
-         padding: 12px 26px; border-radius: 8px; font-size: 16px; margin: 4px 6px; }
-  .btn.alt { background: #f0a500; color: #332600; }
-  .viewer { width: 100%; height: 82vh; border: 1px solid #b9c6d6; border-radius: 10px; background: #fff; }
-  table { border-collapse: collapse; width: 100%; background: #fff; margin: 18px 0; font-size: 14px; }
-  th { background: #1a3e6e; color: #fff; padding: 8px; }
-  td { border: 1px solid #b9c6d6; padding: 8px; }
-  footer { text-align: center; color: #666; font-size: 13px; padding: 20px 0; }
-  @media (max-width: 640px) { .viewer { height: 70vh; } header h1 { font-size: 18px; } }
+  :root{
+    --navy:#0f2c52; --navy2:#16436e; --gold:#f4b400; --bg:#f2f5f9; --card:#fff;
+    --tx:#1c2733; --mut:#5f7085; --line:#dfe6ef; --ok:#1e7a46; --warn:#b3541e;
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+  .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px 18px 66px;text-align:center}
+  .hero h1{font-size:clamp(22px,4.5vw,34px);margin-bottom:8px}
+  .hero p{color:#c9d8ea;font-size:clamp(13px,2.4vw,16px)}
+  .badge{display:inline-block;background:var(--gold);color:#332600;font-weight:700;padding:6px 14px;border-radius:999px;font-size:13px;margin-bottom:12px}
+  .wrap{max-width:1020px;margin:-46px auto 0;padding:0 14px 40px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;
+       padding:15px 10px;border-radius:var(--r);font-size:clamp(14px,2.6vw,17px);box-shadow:0 6px 16px rgba(15,44,82,.18)}
+  .btn.down{background:var(--ok);color:#fff}
+  .btn.view{background:var(--navy);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px;box-shadow:0 2px 10px rgba(20,40,70,.06)}
+  h2{color:var(--navy);font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .week{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .week .top{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-weight:700}
+  .week .top .n{background:var(--gold);color:#332600;border-radius:999px;padding:2px 10px;font-size:13px}
+  .week .body{padding:12px;font-size:14px}
+  .week .row{display:flex;gap:8px;margin:5px 0}
+  .week .k{color:var(--mut);min-width:58px;font-weight:600}
+  .week .x{color:var(--warn);font-weight:700}
+  .rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}
+  .rule div{background:#eaf1f8;border-radius:10px;padding:10px 12px;font-size:14px}
+  #viewer{width:100%;height:86vh;border:1px solid var(--line);border-radius:var(--r);background:#fff;display:none}
+  #viewer.show{display:block}
+  .hide-sm{display:none}
+  @media(min-width:760px){.hide-sm{display:inline-flex}}
+  @media(max-width:520px){.actions{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 10px}
 </style>
 </head>
 <body>
-<header>
-  <h1>خطة دراسة الآيلتس — IELTS Band 7+</h1>
-  <p>الجدول الأسبوعي (11/12/2026 → 4/2/2027) + وصف أقسام الدورة الـ35 — عرض وتنزيل</p>
-</header>
 
-<div class="wrap">
-  <div class="btns">
-    <a class="btn" href="IELTS_Plan_Combined.pdf" download>⬇ تنزيل الملف PDF</a>
-    <a class="btn alt" href="https://github.com/Almalli/ielts-study-plan/releases/tag/v1.0">نسخة الإصدار (Release)</a>
-  </div>
-
-  <iframe class="viewer" src="IELTS_Plan_Combined.pdf" title="خطة الآيلتس">
-    متصفحك لا يعرض PDF — استخدم زر التنزيل أعلاه.
-  </iframe>
-
-  <h2>لمحة عن الجدول</h2>
-  <table>
-    <tr><th>الأسبوع</th><th>التواريخ</th><th>الأقسام</th><th>اختبار الخميس</th></tr>
-    <tr><td>1</td><td>11 – 17 ديسمبر</td><td>1، 2، 3</td><td>نتائج التشخيص CEFR + قواعد + مفردات</td></tr>
-    <tr><td>2</td><td>18 – 24 ديسمبر</td><td>4، 5</td><td>S1 استماع (هدف 7.5+)</td></tr>
-    <tr><td>3</td><td>25 – 31 ديسمبر</td><td>6</td><td>S2 خرائط (هدف 6.5+)</td></tr>
-    <tr><td>4</td><td>1 – 7 يناير</td><td>7، 8</td><td>S3+S4 (هدف 6+) وسجل بارافيت</td></tr>
-    <tr><td>5</td><td>8 – 14 يناير</td><td>9، 10، 11، 12</td><td>استماع كامل — النطاق الكلي</td></tr>
-    <tr><td>6</td><td>15 – 21 يناير</td><td>13، 14، 15 سهل</td><td>نصّا قراءة (هدف 25/40)</td></tr>
-    <tr><td>7</td><td>22 – 28 يناير</td><td>15 صعب + 17 + 24</td><td>Reading كامل + أول Task 1</td></tr>
-    <tr><td>8</td><td>29 يناير – 4 فبراير</td><td>28، 29 + 30–34</td><td>المحاكاة النهائية الكاملة</td></tr>
-  </table>
+<div class="hero">
+  <span class="badge">IELTS Band 7+ • 8 أسابيع</span>
+  <h1>خطة دراسة الآيلتس الكاملة</h1>
+  <p>من 11 ديسمبر 2026 إلى 4 فبراير 2027 — الجدول الأسبوعي + وصف أقسام الدورة الـ35 (ملف واحد مدمج)</p>
 </div>
 
-<footer>مستضاف على GitHub Pages — يعمل على الجوال والتابلوج والكمبيوتر بدون تسجيل</footer>
+<div class="wrap">
+  <div class="actions">
+    <a class="btn down" href="IELTS_Plan_Combined.pdf" download>⬇️ تنزيل الملف (PDF)</a>
+    <a class="btn view" href="IELTS_Plan_Combined.pdf" target="_blank" rel="noopener">📖 فتح الملف في تبويب جديد</a>
+  </div>
+
+  <div class="card" id="pdfcard">
+    <h2>👁 عرض PDF داخل الصفحة <button class="btn view" style="padding:8px 14px;font-size:13px" onclick="var v=document.getElementById('viewer');v.classList.toggle('show');this.textContent=v.classList.contains('show')?'إخفاء المشغّل':'تحميل المشغّل'">تحميل المشغّل</button></h2>
+    <p style="color:var(--mut);font-size:13px">على الجوال يُفضَّل زر «فتح في تبويب جديد». اضغط «تحميل المشغّل» لعرض الملف هنا.</p>
+    <iframe id="viewer" title="ملف الخطة"></iframe>
+  </div>
+
+  <div class="card">
+    <h2>🗓 خريطة الأسابيع الثمانية</h2>
+    <div class="grid">
+      <div class="week"><div class="top"><span>الأسبوع 1</span><span class="n">11–17 ديسمبر</span></div><div class="body"><div class="row"><span class="k">أقسام</span>1، 2، 3</div><div class="row"><span class="k">الخميس</span>نتائج التشخيص CEFR + قواعد + مفردات</div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 2</span><span class="n">18–24 ديسمبر</span></div><div class="body"><div class="row"><span class="k">أقسام</span>4، 5</div><div class="row"><span class="k">الخميس</span>S1 استماع (هدف 7.5+)</div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 3</span><span class="n">25–31 ديسمبر</span></div><div class="body"><div class="row"><span class="k">أقسام</span>6</div><div class="row"><span class="k">الخميس</span>S2 خرائط (هدف 6.5+)</div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 4</span><span class="n">1–7 يناير</span></div><div class="body"><div class="row"><span class="k">أقسام</span>7، 8</div><div class="row"><span class="k">الخميس</span>S3+S4 (هدف 6+) + سجل بارافيت</div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 5</span><span class="n">8–14 يناير</span></div><div class="body"><div class="row"><span class="k">أقسام</span>9، 10، 11، 12</div><div class="row"><span class="k">الخميس</span><span class="x">استماع كامل — النطاق الكلي</span></div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 6</span><span class="n">15–21 يناير</span></div><div class="body"><div class="row"><span class="k">أقسام</span>13، 14، 15 سهل</div><div class="row"><span class="k">الخميس</span>نصّا قراءة (هدف 25/40)</div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 7</span><span class="n">22–28 يناير</span></div><div class="body"><div class="row"><span class="k">أقسام</span>15 صعب + 17 + 24</div><div class="row"><span class="k">الخميس</span>Reading كامل + أول Task 1 للتصحيح</div></div></div>
+      <div class="week"><div class="top"><span>الأسبوع 8</span><span class="n">29 يناير – 4 فبراير</span></div><div class="body"><div class="row"><span class="k">أقسام</span>28، 29 + 30–34</div><div class="row"><span class="k">الخميس</span><span class="x">المحاكاة النهائية الكاملة</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 القواعد الثلاث</h2>
+    <div class="rule">
+      <div>كل أسبوع = اختبار واحد نقيس به Band</div>
+      <div>كل Task 1/2 تُرسل للتصحيح بالمعايير الأربعة</div>
+      <div>يومية: 30د لغة عامة + 30د مفردات + 60د دورة</div>
+    </div>
+  </div>
+</div>
+
+<footer>خطة IELTS Band 7+ • تاريخها ينتهي الخميس 4 فبراير 2027 • جلسة الاختبار المقترحة: 21 فبراير</footer>
+
+<script>
+  document.getElementById('viewer').dataset.src = 'IELTS_Plan_Combined.pdf';
+  document.querySelector('#viewer').previousElementSibling;
+  document.querySelector('#pdfcard button').addEventListener('click', function(){
+    var v = document.getElementById('viewer');
+    if(!v.dataset.loaded){ v.src = v.dataset.src; v.dataset.loaded = '1'; }
+  });
+</script>
 </body>
 </html>
