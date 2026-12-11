@@ -35,6 +35,10 @@
   .week .x{color:var(--warn);font-weight:700}
   .rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}
   .rule div{background:#eaf1f8;border-radius:10px;padding:10px 12px;font-size:14px}
+  h3{color:var(--warn);font-size:16px;margin:18px 0 8px;border-right:4px solid var(--gold);padding-right:8px}
+  .sec{background:#f7fafd;border:1px solid var(--line);border-inline-start:4px solid var(--navy2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+  .sec b.t{color:var(--navy)}
+  .sec .g{display:inline-block;background:#fff3d6;color:#7a5c00;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
   #viewer{width:100%;height:86vh;border:1px solid var(--line);border-radius:var(--r);background:#fff;display:none}
   #viewer.show{display:block}
   .hide-sm{display:none}
@@ -58,7 +62,7 @@
   </div>
 
   <div class="card" id="pdfcard">
-    <h2>👁 عرض PDF داخل الصفحة <button class="btn view" style="padding:8px 14px;font-size:13px" onclick="var v=document.getElementById('viewer');v.classList.toggle('show');this.textContent=v.classList.contains('show')?'إخفاء المشغّل':'تحميل المشغّل'">تحميل المشغّل</button></h2>
+    <h2>👁 عرض PDF داخل الصفحة <button id="plbtn" class="btn view" style="padding:8px 14px;font-size:13px">تحميل المشغّل</button></h2>
     <p style="color:var(--mut);font-size:13px">على الجوال يُفضَّل زر «فتح في تبويب جديد». اضغط «تحميل المشغّل» لعرض الملف هنا.</p>
     <iframe id="viewer" title="ملف الخطة"></iframe>
   </div>
@@ -85,16 +89,70 @@
       <div>يومية: 30د لغة عامة + 30د مفردات + 60د دورة</div>
     </div>
   </div>
+
+  <div class="card">
+    <h2>📚 أقسام الدورة — من 1 إلى 35</h2>
+
+    <h3>الأسبوع 1 — التأسيس والتشخيص</h3>
+    <div class="sec"><b class="t">القسم 1 — General Overview (5 / 15د):</b> تعريف بالدورة ومدرسها وعناصر نظامها: اختبارات مدمجة و40+ واجباً ودروس شهرية مباشرة. خريطة المنهج وخُطتا دراسة (مرفقان للتحميل)، وكتب كامبريدج 7–19، وميزة محاكاة T بالذكاء الاصطناعي.</div>
+    <div class="sec"><b class="t">القسم 2 — Basic Information (4 / 14د):</b> بنية الأقسام الأربعة وتوقيتاتها، وتحديث format 2026، والفرق بين الأكاديمي والعام، وبين الورقي والكمبيوتر (أدوات مختلفة بنفس المحتوى)، ومنشورا قلق الاختبار ومهارات الدراسة.</div>
+    <div class="sec"><b class="t">القسم 3 — Diagnostic Tests (5):</b> اختبار قواعد يحدد ضعفك النحوي، واختبار مفردات أكاديمية (AWL) لقياس حصصتك، ثم اختبار CEFR (A1–C2) الذي يقرر: الاستراتيجيات وحدها لا تكفي إن كان مستواك ضعيفاً — ابنِ اللغة أولاً.</div>
+
+    <h3>الأسبوع 2 — الاستماع: الأساس + S1</h3>
+    <div class="sec"><b class="t">القسم 4 — Listening Basics (5 / 28د):</b> بنية الاستماع: 4 أقسام، 40 سؤالاً، استماع لمرة واحدة، مع فروق نقل الإجابات بين الورقي والكمبيوتر. أنواع الأسئلة والاستراتيجيات، وتحذير المدرس من أن الفهم اللغوي شرط قبل الاستراتيجيات، وقائمة تهجئة IELTS (أسماء/شهور/أكواد) — نقاط مجانية لمن أتقنها.</div>
+    <div class="sec"><b class="t">القسم 5 — Listening S1 Strategy (19 / 3س42د):</b> القسم الأول (محادثة يومية): تحديد الكلمة المفتاحية والتنبؤ بشكل الإجابة (اسم/رقم/صفة)، واكتشاف المرادفات والتصحيح الذاتي. يسبقه تشخيص British Council وتمارين أرقام وتواريخ وعناوين، ثم 7 تمارين من كامبريدج (13T1، 9T4، 14T4، 11T3، 16T2، 6T2، 17T1) تكشف أفخاخ صانعي الأسئلة.</div>
+
+    <h3>الأسبوع 3 — S2 الخرائط</h3>
+    <div class="sec"><b class="t">القسم 6 — Listening S2 Strategy (16 / 4س):</b> القسم الثاني (مونولوغ عام): أسئلة «اثنان من خمسة» وفخاخها، ثم الخرائط: لغة الاتجاهات (شمال، مقابل، ملاصق، على طول…) واستراتيجية تتبّع الموقع أثناء السمع. 5 تمارين مرشدة (9T3، 12T5، 10T4، Official Guide، Trainer 2) و9 تمارين خرائط مصمّمة — والمطلوب أن تبقى متمركزاً على الخريطة دون ضياع.</div>
+
+    <h3>الأسبوع 4 — S3 وS4</h3>
+    <div class="sec"><b class="t">القسم 7 — Listening S3 Strategy (11 / 2س39د):</b> القسم الثالث (حوار طلاب/أساتذة): اختيار رأيين من ستة، وأن الأسئلة تعاد بصياغتها كاملة (بارافيت)، وأن الإجابة قد تكون رأياً متردداً يوافق ثم يستدرك. التمارين السبعة من كامبريدج 8–18 ودليل كمبردج الرسمي.</div>
+    <div class="sec"><b class="t">القسم 8 — Listening S4 Strategy (11 / 2س42د):</b> القسم الرابع (محاضرة أكاديمية متصلة): متابعة إشارات الخطابة (‏However، Moving on، Finally) ومفردات تخصصية كثيفة (فيكتور هيغو، القيقب، MSG، تاريخ شرق لندن). وتمارينه السبعة من كامبريدج 6–18 ثم محاضرتان مباشرتان اختياريتان تُنهيان ملف السمع.</div>
+
+    <h3>الأسبوع 5 — إغلاق ملف الاستماع</h3>
+    <div class="sec"><b class="t">القسم 9 — MCQ Strategy Focus (7 / 1س49د):</b> مختبر تركيز لأسئلة الاختيار المتعدد: كيف يستدركك الاختبار بالكلمات المشابهة وكيف تختار بالإشارة والمرادف — تمارين (تاريخ الأفلام، تعلم الأطفال، ترميم اللوحات) مع تحليل ما بعد الحل بالنص المسموع.</div>
+    <div class="sec"><b class="t">القسم 10 — Fill the Blank Focus (4 / 58د):</b> مختبر تركيز لأسئلة الفراغ: قواعد «كلمة أو رقم حتى ثلاث»، والتكملة النحوية، والتحقق من التهجئة — بأمثلة من العيش في الفضاء وإنتاج الورق وإعادة التدوير.</div>
+    <div class="sec"><b class="t">القسم 11 — 4 Section Practice &amp; Exit Tests (2س38د):</b> اختبارات استماع أربعة كاملة بتوقيت 40د في جلسة واحدة — «امتحان الخروج»: هنا يقيس نطاقك ويُقرر نجاح المرحلة.</div>
+    <div class="sec"><b class="t">القسم 12 — Additional Exit Practices (56د):</b> تمارين ختامية إضافية قبل القياس النهائي، لضبط التوقيت وقمع الأخطاء المتكررة.</div>
+
+    <h3>الأسبوع 6 — القراءة الأكاديمية</h3>
+    <div class="sec"><b class="t">القسم 13 — Reading Basics (16د):</b> أساسيات القراءة: 3 نصوص، 40 سؤالاً، 60 دقيقة — قاعدة: دقيقة للسؤال، لا تترك سؤالاً، ولا تقرأ النص كله وتنتقي ترتيبه.</div>
+    <div class="sec"><b class="t">القسم 14 — Scanning for Matching Vocabulary (28د):</b> مهارة «كلمة السؤال = مرادفها في النص» — تدريب مكثف على رصد البدائل اللفظية، وهو العصب لأسئلة True/False/Not Given.</div>
+    <div class="sec"><b class="t">القسم 15 — Academic Reading Strategy (16س10د — أطول قسم):</b> موسوعة استراتيجيات كل نوع: TFNG وYNNG، الإكمال (جمل/جداول/ملاحظات/مخططات)، الاختيار المتعدد، Matching Headings وFeatures وWhich Paragraph، Summary وSentence Endings وخريطة القراءة — يُقسم نصفه السهل للأسبوع 6 ونصفه الصعب للأسبوع 7، ومع كل محاضرة حلٌّ فوري من كامبريدج.</div>
+
+    <h3>الأسبوع 7 — القراءة الصعبة + Task 1</h3>
+    <div class="sec"><b class="t">القسم 16 — Live Classes للقراءة (5س3د) اختياري:</b> تسجيلات فصول مباشرة لحل نصوص كاملة وتحليل أخطاء الطلاب الحقيقية — للتثبيت عند الحاجة.</div>
+    <div class="sec"><b class="t">القسم 17 — Official Mock Reading Tests:</b> اختبارا قراءة كاملان رسميان بتوقيت 60د لكل نص لاكتساب الساعة الحقيقية وقياس النطاق — أحدهما يُرسل للمدرّب.</div>
+    <div class="sec"><b class="t">الأقسام 18–22 [مسار العام]:</b> بديل القراءة العامة لأكاديمي: استراتيجيات كل نوع (‏18: 10د)، ومسح المفردات (‏19: 18د)، وتطبيق الأنواع على النصوص الوظيفية والإعلانات (‏20: 10س46د)، وجلسات حية (‏21: 2س38د)، وستة Mocks كاملة (‏22) — تختارها لهدف General.</div>
+    <div class="sec"><b class="t">القسم 24 — أول 4 محاضرات (Task 1 أكاديمي):</b> بنية: مقدمة معاد صياغتها + <b>Overview بلا أرقام</b> + تفاصيل ومقارنة — ثم أول Task 1 من كامبريدج 15 في 20د يُرسل للتصحيح.</div>
+
+    <h3>الأسبوع 8 — الكتابة والتحدث والنهائي</h3>
+    <div class="sec"><b class="t">القسم 23 — CBT Overview (3س26د) اختياري:</b> إدارة الاختبار الرقمي: العدّاد، التظليل (Highlight)، النوافذ، تدوين الملاحظات ونقل الإجابات — من اختباره ورقي يحذفه.</div>
+    <div class="sec"><b class="t">القسم 24 — Academic Task 1 كامل (5س50د):</b> وصف البيانات: رسوم خطية/أعمدة/دوائير، وخرائط (قبل وبعد)، وخطوات العمليات — بلغة الأرقام والاتجاهات (rose / a twofold increase...) وواجبات بتغذية راجعة.</div>
+    <div class="sec"><b class="t">القسم 25 — Live Task 1 ‏2018 (1س18د) اختياري:</b> فصل مباشر لحل Task 1 أكاديمي وتصحيحه حياً.</div>
+    <div class="sec"><b class="t">القسم 26 — General Letters (4س45د) مسار العام:</b> الرسائل الرسمية/نصف الرسمية/غير الرسمية: الافتتاحيات والخواتيم والنبرة وتغطية البنود، برسائل: اقتراح وشكوى ودعوة وطلب معلومات.</div>
+    <div class="sec"><b class="t">القسم 27 — Letter Live (1س16د) اختياري:</b> حل رسائل نموذجية وتصحيح أخطاء الطلاب مباشرة.</div>
+    <div class="sec"><b class="t">القسم 28 — Task 2 Overview (1س24د):</b> خريطة المقال: المعايير الأربعة (إجابة السؤال، تنظيم، مفردات، قواعد) وأنواع المقالات الخمسة: رأي/نقاش/مشكلة-حل/إيجابيات-سلبيات/سؤالان.</div>
+    <div class="sec"><b class="t">القسم 29 — Task 2 Process &amp; Tactics (4س17د):</b> الآلية: 5د تحليل وتخطيط → كتابة Body أولاً ثم المقدمة والخاتمة → 4د مراجعة — جمل ربط وادعاءات وأمثلة، و3 مهام 40د منها تُرسل للتصحيح.</div>
+    <div class="sec"><b class="t">القسم 30 — Speaking Strategy (1س28د):</b> معايير تقييم الممتحن: طلاقة وتماسك، مفردات، نطق، قواعد — وقاعدة «وسّع إجابتك» وكسر الإجابة القصيرة وتحمل أسئلة «لماذا».</div>
+    <div class="sec"><b class="t">القسم 31 — Speaking Part 1 (4س35د):</b> أسئلة شخصية: عملك ودراستك وبلدك وهواياتك — إجابة 30–40 ثانية مع مثال صغير، وتصرفك عند سؤال لا تعرفه.</div>
+    <div class="sec"><b class="t">القسم 32 — Speaking Part 2 (1س20د):</b> بطاقة Cue Card: دقيقة تحضير برؤوس أقلام ثم دقيقتا حديث — واستراتيجية «4 قصص جاهزة» (شخص/مكان/حدث/شيء) تغطي كل البطاقات.</div>
+    <div class="sec"><b class="t">القسم 33 — Speaking Part 3 (3س25د):</b> أسئلة مجرّدة: رأي + سبب + مثال + مقارنة أزمنة — بناء إجابة نصف دقيقة والإجابة المتوازنة بوجهة نظر أخرى.</div>
+    <div class="sec"><b class="t">القسم 34 — Full Speaking AI Role Play (2س35د):</b> محاكاة T كاملة بفاحص ذكي عبر الأجزاء الثلاثة مع تعليق — لتثبيت ثقتك قبل الجلسة الحقيقية.</div>
+    <div class="sec"><b class="t">القسم 35 — Live Student Speaking Tests (5س22د) اختياري:</b> T ‏لطلاب حقيقيين من الدورة: نماذج أخطاء وتحليل المدرس لكل حالة ونصيحته — مختبر أخطاء حي.</div>
+  </div>
 </div>
 
 <footer>خطة IELTS Band 7+ • تاريخها ينتهي الخميس 4 فبراير 2027 • جلسة الاختبار المقترحة: 21 فبراير</footer>
 
 <script>
-  document.getElementById('viewer').dataset.src = 'IELTS_Plan_Combined.pdf';
-  document.querySelector('#viewer').previousElementSibling;
-  document.querySelector('#pdfcard button').addEventListener('click', function(){
-    var v = document.getElementById('viewer');
+  var v = document.getElementById('viewer');
+  var b = document.getElementById('plbtn');
+  v.dataset.src = 'IELTS_Plan_Combined.pdf';
+  b.addEventListener('click', function(){
     if(!v.dataset.loaded){ v.src = v.dataset.src; v.dataset.loaded = '1'; }
+    v.classList.toggle('show');
+    b.textContent = v.classList.contains('show') ? 'إخفاء المشغّل' : 'تحميل المشغّل';
   });
 </script>
 </body>
